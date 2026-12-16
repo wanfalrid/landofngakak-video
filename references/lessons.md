@@ -34,3 +34,8 @@ yang salah, aturan baru). Pelajaran dari Najwan Penasaran yang masih berlaku:
 - ffmpeg Windows (gyan.dev) crash di `drawtext` tanpa `fontfile` (fontconfig tidak punya
   config). `render_shots.py --sheet` sekarang memakai `assets/fonts/Poppins-Bold.ttf`.
 - Minion belum ada modelnya: masih placeholder kapsul biru/merah.
+- Render penuh 1080x1920 = ~2 MB per frame (~2,1 GB untuk 45 detik) dan ~1,1 s/frame di RTX
+  4050. Cek ruang disk dulu (>= 4 GB). Disk penuh membuat PNG 0 byte atau terpotong tanpa
+  error sampai Blender gagal menyimpan; cek semua frame dengan `ffmpeg -v error -i f -f null -`
+  sebelum encode. Di laptop ini D: penuh, jadi frame disimpan di
+  C:\Users\Asus\landofngakak-work lewat junction `work/frames`.
