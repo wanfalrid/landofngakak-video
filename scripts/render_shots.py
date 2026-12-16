@@ -461,10 +461,13 @@ def sheet(ep, out, per_shot=3):
             tiles.append((p, f"{shot} f{f} t={s['start'] + f / ep.fps:.2f}s"))
     # label + grid with ffmpeg (rows = shots)
     labelled = []
+    # explicit font: ffmpeg on Windows has no fontconfig default and crashes in drawtext
+    font = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts", "Poppins-Bold.ttf")
+    font = font.replace("\\", "/").replace(":", "\\:")
     for i, (p, label) in enumerate(tiles):
         q = os.path.join(tmp, f"lab_{i:03d}.png")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-vf",
-                        f"drawbox=y=0:w=iw:h=26:color=black@0.6:t=fill,drawtext=text='{label}':x=6:y=6:fontsize=14:fontcolor=white", q], check=True)
+                        f"drawbox=y=0:w=iw:h=26:color=black@0.6:t=fill,drawtext=fontfile='{font}':text='{label}':x=6:y=6:fontsize=14:fontcolor=white", q], check=True)
         labelled.append(q)
     cols = per_shot
     rows = math.ceil(len(labelled) / cols)

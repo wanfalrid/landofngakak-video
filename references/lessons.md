@@ -17,3 +17,20 @@ yang salah, aturan baru). Pelajaran dari Najwan Penasaran yang masih berlaku:
 - Shot plan ditulis di cloud dengan map placeholder; posisi kamera perlu disetel ulang di
   laptop setelah map asli dimuat (cek objek map yang menghalangi).
 - Di shot `bush`, karakter harus di depan semak (y negatif) supaya tidak tertutup.
+
+## 2026-12-16, setup aset di laptop (Windows, RTX 4050)
+
+- Map `map mlbb 2022_fbx_Scene.fbx`: tanah asli di z 307,1 dan lane mid ~13-20 m. Dipakai
+  skala 0,5 + offset z -153,55 (lane ~6,5-10 m, turret ~3,6 m, semak ~2,5 m). Base biru di +X
+  dunia, jadi tim kita = biru dan semua anchor `yaw` 180.
+- Map ini punya empty berlabel (`RED_TOWER_MID03`, `BLUE_TOWER_MID02`, ...): baca posisinya
+  lewat Blender MCP, jangan menebak dari overview.
+- Kamera menembus pohon/batu tidak kelihatan di overview. Cek frustum dulu: tembakkan ~60-96
+  ray per posisi kamera ke arah target lewat Blender MCP; >15% kena objek map = pindah kamera
+  atau anchor. Jalur lane mid bebas cuma ~6 m (skala 0,5): kamera s4 harus di y lokal ~-2,5.
+- Hero dari paket 7z = OBJ statis (tanpa armature/action), importer memberi rotasi X 90 dan
+  MTL memberi emisi abu-abu (Ke 0,5) sehingga model tampak putih. Siapkan `.blend` sendiri:
+  rotasi 0, emisi 0, kapak dipindah ke tangan, pivot di kaki, tekstur dipaketkan.
+- ffmpeg Windows (gyan.dev) crash di `drawtext` tanpa `fontfile` (fontconfig tidak punya
+  config). `render_shots.py --sheet` sekarang memakai `assets/fonts/Poppins-Bold.ttf`.
+- Minion belum ada modelnya: masih placeholder kapsul biru/merah.
