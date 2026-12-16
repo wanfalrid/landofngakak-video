@@ -1,0 +1,17 @@
+{
+  "_catatan": "Salin jadi aset.json di folder ini. Semua path relatif ke aset_ml/. Angka anchor diisi dari overview.png (hasil scripts/cek_aset.py).",
+  "map": {"file": "map/land_of_dawn.fbx", "scale": 1.0, "rot": [0, 0, 0], "offset": [0, 0, 0]},
+  "daylight": 0.3,
+  "sky_radius": 400,
+  "anchors": {
+    "mid": {"pos": [0, 0, 0], "yaw": 0},
+    "turret_musuh": {"pos": [16, 0, 0], "yaw": 0, "top": 4.2},
+    "bush": {"pos": [7, 4.5, 0], "yaw": 0},
+    "base": {"pos": [-34, 0, 0], "yaw": 0}
+  },
+  "actors": {
+    "balmond": {"file": "hero/balmond.fbx", "scale": 1.0, "rot": [0, 0, 0], "fwd_yaw": 0,
+                "actions": {"idle": "Idle", "walk": "Run", "spin": "Skill2"}},
+    "minion_musuh": {"file": "minion/minion_merah.fbx", "scale": 1.0, "actions": {"walk": "Run"}}
+  }
+}

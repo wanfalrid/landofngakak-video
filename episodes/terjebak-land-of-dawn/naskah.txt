@@ -1,0 +1,7 @@
+JUDUL: Bagaimana jika kamu terjebak di Land of Dawn?
+HOOK DI LAYAR: Terjebak di Land of Dawn | cuma ada 1 jalan keluar
+[Cold open 0-0,8 s: Najwan terlempar berputar kena Balmond]
+Bagaimana jika kamu tiba-tiba terjebak... di Land of Dawn? Najwan nyasar, nih! Dan ternyata, jalan keluarnya cuma satu. Aku bangun di tengah mid lane. Rumputnya rapi banget, kayak lapangan bola. Terus segerombolan minion lewat... dan mereka nyerang aku! Aku kabur ke bangunan besar, kirain tempat aman. Ternyata... itu turret musuh! Tapi itu belum seberapa... Dari semak-semak, muncul Balmond. Dia muter kayak kipas angin... dan aku terlempar! Aku bangun lagi di base. Oke, ternyata di sini mati itu cuma... antre. Jadi, gimana cara keluarnya? Hancurkan base musuh. Sendirian. Tanpa skill. Kalau kamu yang terjebak, hero apa yang mau kamu ajak? Komen, sebelum... kamu juga terjebak di Land of Dawn.
+LOOP: BUKA "jalan keluarnya cuma satu" (~6 s) -> TUTUP "Hancurkan base musuh" (~35 s)
+RETENSI: cold open Najwan terlempar; hening sebelum "itu turret musuh" (~20 s) dan "antre" (~32 s); kalimat akhir menyambung ke hook
+NARASI: narasi.mp3 = ElevenLabs eleven_v4, Masfi, sudah diberi hening 0,8 s di depan (cold open); words.json sudah sesuai. Buat narasi.wav: ffmpeg -i narasi.mp3 -ar 48000 -ac 1 narasi.wav

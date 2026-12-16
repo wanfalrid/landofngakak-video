@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+work/
+frames/
+*.wav
+*.mp4
+*.mp3
+!episodes/*/narasi.mp3
+aset_ml/*
+!aset_ml/aset.contoh.json
