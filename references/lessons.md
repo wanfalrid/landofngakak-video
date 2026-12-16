@@ -39,3 +39,11 @@ yang salah, aturan baru). Pelajaran dari Najwan Penasaran yang masih berlaku:
   error sampai Blender gagal menyimpan; cek semua frame dengan `ffmpeg -v error -i f -f null -`
   sebelum encode. Di laptop ini D: penuh, jadi frame disimpan di
   C:\Users\Asus\landofngakak-work lewat junction `work/frames`.
+- Minion: "Buff Creep Pack" berisi 61 OBJ monster jungle, tidak ada minion lane asli. Dipakai
+  `mon_saberguai` (robot biru) = `minion_kita` dan `mon_Survivalzhanshi` (golem gelap-oranye)
+  = `minion_musuh`, tinggi ~1,1 m. OBJ dari paket ini berdiri bila diputar X 90 (beda dengan
+  Balmond); part-nya terpecah per jahitan UV, jadi senjata tidak bisa dipisah otomatis.
+  Pivot dihitung dari kaki (abaikan 20% tepi kiri/kanan) supaya tongkat tidak membuat model
+  melayang.
+- Folder kerja pindah dari D:\animasi-ml ke C:\Projek-AI\landofngakak-video: junction skill
+  (~/.claude/skills) dan `work/frames` tidak ikut pindah dan harus dibuat ulang.
