@@ -8,3 +8,4 @@ frames/
 !episodes/*/narasi.mp3
 aset_ml/*
 !aset_ml/aset.contoh.json
+.env

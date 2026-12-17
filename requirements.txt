@@ -1,0 +1,4 @@
+numpy
+Pillow
+# opsional: timing kata dari audio tanpa timestamp ElevenLabs ('lon.py audio')
+faster-whisper

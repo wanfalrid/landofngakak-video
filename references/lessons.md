@@ -47,3 +47,12 @@ yang salah, aturan baru). Pelajaran dari Najwan Penasaran yang masih berlaku:
   melayang.
 - Folder kerja pindah dari D:\animasi-ml ke C:\Projek-AI\landofngakak-video: junction skill
   (~/.claude/skills) dan `work/frames` tidak ikut pindah dan harus dibuat ulang.
+
+## 2026-12-17, v2: bisa dipakai agent lain
+
+- Semua tahap lewat `python lon.py`; skrip satu per satu hanya untuk debug.
+- `lon.py validate` (otomatis sebelum preview/render) menolak kunci salah ketik, ekspresi dan
+  anchor yang tidak ada; dulu diabaikan diam-diam.
+- `lon.py tts` menulis words.json dari timestamp ElevenLabs dan menambah jeda cold open.
+- `lon.py render` sekarang mengecek ruang disk, melanjutkan frame yang ada, dan memeriksa PNG
+  rusak sebelum encode (pelajaran disk penuh 16 Des). Frame di disk lain: `LON_FRAMES`.

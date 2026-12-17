@@ -72,6 +72,8 @@ class Episode:
         self.fps = self.cfg.get("fps", 24)
         fd = self.cfg.get("frames_dir", "work/frames")
         self.frames_dir = fd if os.path.isabs(fd) else os.path.join(base, fd)
+        if os.environ.get("LON_FRAMES"):          # frames on another disk: <LON_FRAMES>/<episode folder>
+            self.frames_dir = os.path.join(os.environ["LON_FRAMES"], os.path.basename(os.path.abspath(base)))
         self.shots = {s["name"]: s for s in self.cfg["shots"]}
         self.order = [s["name"] for s in self.cfg["shots"]]
 
@@ -81,6 +83,7 @@ class Episode:
 
 
 GPU = {"on": False, "res": None}
+RESUME = {"on": False}
 
 
 def enable_gpu(sc):
@@ -435,8 +438,11 @@ def render_range(ep, shot, f0, f1, outdir=None, samples=None, res=None):
     n = ep.nframes(shot)
     s = ep.shots[shot]
     for f in range(max(0, f0), min(f1, n - 1) + 1):
+        out = os.path.join(outdir, f"{f:04d}.png")
+        if RESUME["on"] and os.path.exists(out) and os.path.getsize(out) > 4096:
+            continue                                # --resume: keep frames already rendered
         apply_state(ep, env, shot, s["start"] + f / ep.fps)
-        sc.render.filepath = os.path.join(outdir, f"{f:04d}.png")
+        sc.render.filepath = out
         bpy.ops.render.render(write_still=True)
         print("DONE", shot, f, flush=True)
 
@@ -502,11 +508,13 @@ def main():
     ap.add_argument("--frames", nargs=2, type=int)
     ap.add_argument("--gpu", action="store_true", help="render with the GPU (laptop with NVIDIA/AMD/Apple)")
     ap.add_argument("--res", nargs=2, type=int, help="override resolution, e.g. 1080 1920 on a GPU")
+    ap.add_argument("--resume", action="store_true", help="skip frames that already exist (> 4 KB)")
     ap.add_argument("--video", help="after --all, encode every shot in order into one MP4 to hand over")
     ap.add_argument("--cover", help="render the episode's \"cover\" still (1080x1920) to this PNG")
     a = ap.parse_args(argv)
     ep = Episode(a.episode)
     GPU["on"], GPU["res"] = a.gpu, a.res
+    RESUME["on"] = a.resume
     if a.cover:
         cv = dict(ep.cfg["cover"], name="cover")
         cv.setdefault("start", cv.get("t", 0.0))

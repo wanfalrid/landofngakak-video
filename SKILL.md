@@ -35,36 +35,35 @@ Bila pengguna sedang tidak ada, ambil keputusan paling masuk akal, tulis alasann
 
 ## Alur kerja
 
-Semua di satu folder episode (`episodes/<slug>/`). Jalankan Blender sebagai
-`blender -b --python-exit-code 1 -P scripts/<skrip>.py -- <argumen>` (Windows: path lengkap
-`blender.exe`). Skrip non-Blender cukup `python`.
+Semua tahap lewat `python lon.py <perintah>` dari folder repo (Python 3.9+, tanpa bash). Episode
+ada di `episodes/<slug>/`. Pengaturan di `.env` (salin dari `.env.example`).
 
-1. **Aset** (sekali per laptop): ikuti `references/aset-lokal.md` sampai `aset_ml/aset.json`
-   berisi map, anchor, dan aktor, lalu lembar preview tidak lagi memakai placeholder.
-2. **Naskah** (`references/naskah.md`): 90-120 kata, tag emosi ElevenLabs.
-3. **Narasi**: ElevenLabs (`eleven_v4`, suara Masfi `i7MffmMHvKSkDidp3iXj`), lewat MCP atau
-   web elevenlabs.io. Simpan `narasi.mp3`. Paket gratis 10.000 karakter/bulan, satu take
-   ~800 karakter: cek kredit dulu.
-4. **Timing per kata** ke `words.json` (`[{"w","s","e","hl"}]`): dari timestamp ElevenLabs
-   bila ada, atau `python scripts/word_timings.py narasi.wav words.json`. Cold open = narasi
-   digeser 0,8 detik (tambahkan hening di depan `narasi.wav`, geser semua timing).
-5. **Shot plan** `episode.json`: 6-9 shot, potong di jeda kalimat, tiap shot memilih anchor
-   (`at`). Wajib: cold open klimaks, medium shot Najwan saat catchphrase, wide shot map, klimaks
-   dengan aksi hero.
-6. **Lembar preview** (GPU): `... render_shots.py -- episodes/<slug>/episode.json --sheet
-   episodes/<slug>/work/preview.jpg --gpu`. Periksa: karakter tertutup objek map, kamera
-   menembus dinding/pohon, skala hero vs Najwan (hero ~1,5x tinggi Najwan), map placeholder
-   (berarti aset.json salah). Tunjukkan ke pengguna (checkpoint 4).
-7. **Render penuh**: `... --all --gpu --res 1080 1920 --video episodes/<slug>/render.mp4`.
-8. **SFX**: `python scripts/make_sfx.py sfx.json sfx.wav` (pelan, narasi dominan).
-9. **Subtitle**: `python scripts/make_subs.py words.json subs.ass --dur <durasi> --hook "baris 1|baris 2"`.
-10. **Gabung**: `bash scripts/assemble.sh render.mp4 - narasi.wav sfx.wav subs.ass "Land of Ngakak - <Judul>.mp4" <durasi>`
-    (Windows: Git Bash).
-11. **QC**: `python scripts/qc.py "<video>.mp4" --episode episode.json --words words.json --sheet work/qc_sheet.jpg`.
-    Cek `angka` boleh diabaikan bila naskah memang tanpa angka.
-12. **Publikasi** (`references/publikasi.md`): `caption.txt`, `deskripsi.txt`, thumbnail
-    (`render_shots.py --cover`, lalu `make_cover.py`).
-13. **Pelajaran** baru ke `references/lessons.md`, commit dan push (tanpa `aset_ml/`).
+| Tahap | Perintah | Hasil |
+|---|---|---|
+| 0. Cek lingkungan | `python lon.py doctor` | semua baris `[OK]` (yang opsional boleh `--`) |
+| 1. Aset (sekali per laptop) | ikuti `references/aset-lokal.md`, `blender ... scripts/cek_aset.py` | `aset_ml/aset.json` |
+| 2. Episode baru | `python lon.py new <slug> "<judul>"` | folder + template |
+| 3. Naskah | tulis `naskah.txt` + `narasi_prompt.txt` (`references/naskah.md`) | **checkpoint 1-2** |
+| 4. Narasi | `python lon.py tts <slug> --estimate`, lalu `python lon.py tts <slug>` | `narasi.mp3` (cold open 0,8 s sudah di depan) + `words.json` |
+|  | tanpa API key: buat di elevenlabs.io, lalu `python lon.py audio <slug> file.mp3` | sama (timing via whisper) |
+| 5. Shot plan | tulis `episode.json` (`references/episode-format.md`), lalu `python lon.py validate <slug>` | 0 error, **checkpoint 3 (suara) sebelum ini** |
+| 6. Preview | `python lon.py preview <slug>` | `work/preview.jpg`, **checkpoint 4** |
+| 7. Render | `python lon.py render <slug>` (lanjutkan: `--shot <nama> --frames <a> <b>`) | `work/render.mp4` |
+| 8. Pasca | `python lon.py post <slug>` (SFX, subtitle, gabung, QC) | `Land of Ngakak - <judul>.mp4`, `RESULT: PASS` |
+| 9. Thumbnail | `python lon.py cover <slug>` | `cover.png` |
+| 10. Publikasi | `caption.txt`, `deskripsi.txt` (`references/publikasi.md`) | |
+| 11. Pelajaran | tambah ke `references/lessons.md`, commit + push (tanpa `aset_ml/`, `.env`) | |
+
+Catatan:
+- Naskah: 90-120 kata, tag emosi ElevenLabs (`[excited]`, `[surprised]`, `[curious]`,
+  `[dramatically]`, `[warmly]`), `*kata*` di `narasi_prompt.txt` = disorot kuning di subtitle.
+  Satu take ~800 karakter; paket gratis 10.000/bulan, jadi naskah harus final dulu.
+- Shot plan: 6-9 shot, potong di jeda kalimat dari `words.json`, tiap shot memilih anchor
+  (`at`). Wajib: cold open klimaks, medium shot Najwan saat catchphrase, wide shot map, klimaks
+  dengan aksi hero.
+- Periksa preview: karakter tertutup objek map, kamera menembus pohon/dinding, skala hero vs
+  Najwan (hero ~1,5x tinggi Najwan), map masih placeholder (berarti aset.json salah).
+- Skrip dasar tetap bisa dipanggil langsung (`scripts/*.py`) bila perlu.
 
 ## Aturan
 
